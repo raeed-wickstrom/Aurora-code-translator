@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurora Code Translator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 20px;
+    }
+    textarea {
+      width: 80%;
+      height: 100px;
+      margin: 10px;
+      padding: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Aurora Code</h1>
+  <textarea id="input" placeholder="Enter text..."></textarea>
+  <button id="translate">Translate</button>
+  <textarea id="output" readonly></textarea>
+
+  <script>
+    const translateBtn = document.getElementById('translate');
+    const input = document.getElementById('input');
+    const output = document.getElementById('output');
+
+    const auroraCode = {
+      "Follow your dreams": "Stars chart their own skies",
+      "I'm inviting you to my house": "Waves carry you to my shore"
+    };
+
+    translateBtn.addEventListener('click', () => {
+      const text = input.value.trim();
+      output.value = auroraCode[text] || 'No translation found';
+    });
+  </script>
+</body>
+</html>
